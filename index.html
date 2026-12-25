@@ -357,7 +357,7 @@ grava=function(){var t=Date.now(),n=foto();LS.forEach(function(k){B[k].forEach(f
 function pacote(){var o={v:1,del:B.del,cu:B.cu||0};LS.forEach(function(k){o[k]=B[k].slice().sort(function(a,b){return a.id<b.id?-1:1})});CF.forEach(function(k){if(B[k]!=null)o[k]=B[k]});return o}
 /* junta o que veio da nuvem: vale sempre a alteração mais nova de cada item */
 function funde(r){var antes=JSON.stringify(pacote());Object.keys(r.del||{}).forEach(function(id){if(!(B.del[id]>r.del[id]))B.del[id]=r.del[id]});
- LS.forEach(function(k){(r[k]||[]).forEach(function(o){if(!o||!o.id)return;var m=B[k].find(function(x){return x.id===o.id});if(!m)B[k].push(o);else if((o.u||0)>(m.u||0)){Object.keys(m).forEach(function(c){delete m[c]});Object.assign(m,o)}});B[k]=B[k].filter(function(o){return!(B.del[o.id]>=(o.u||0)&&B.del[o.id])})});
+ LS.forEach(function(k){(r[k]||[]).forEach(function(o){if(!o||!o.id)return;var m=B[k].find(function(x){return x.id===o.id});if(!m)B[k].push(o);else if((o.u||0)>(m.u||0)||((o.u||0)===(m.u||0)&&JSON.stringify(o)>JSON.stringify(m))){Object.keys(m).forEach(function(c){delete m[c]});Object.assign(m,o)}});B[k]=B[k].filter(function(o){return!(B.del[o.id]>=(o.u||0)&&B.del[o.id])})});
  if((r.cu||0)>(B.cu||0)){CF.forEach(function(k){if(r[k]!=null)B[k]=r[k];else if(k!=='tel')delete B[k]});B.tel=B.tel||{};B.cu=r.cu}
  F0=foto();return antes!==JSON.stringify(pacote())}
 function txt64(s){var b=new TextEncoder().encode(s),r='';for(var i=0;i<b.length;i++)r+=String.fromCharCode(b[i]);return btoa(r)}
